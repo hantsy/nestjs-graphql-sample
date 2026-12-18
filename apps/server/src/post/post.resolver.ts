@@ -1,4 +1,3 @@
-import { NotFoundException } from '@nestjs/common';
 import { Resolver, Query, Mutation, Args, ResolveField, Parent, Int } from '@nestjs/graphql';
 import { PostService } from './post.service';
 import { PostType, CommentType } from './post.type';
@@ -47,13 +46,8 @@ export class PostResolver {
   }
 
   @Mutation(() => CommentType)
-  async addComment(
-    @Args('input') input: CreateCommentInput,
-  ): Promise<CommentType> {
-    const comment = await this.postService.addComment(
-      input.postId,
-      input,
-    );
+  async addComment(@Args('input') input: CreateCommentInput): Promise<CommentType> {
+    const comment = await this.postService.addComment(input.postId, input);
     return this.toCommentType(comment);
   }
 
