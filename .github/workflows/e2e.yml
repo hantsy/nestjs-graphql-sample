@@ -46,5 +46,8 @@ jobs:
           docker compose up -d mongodb
           docker ps -a
 
+      # Vitest options live in apps/server/test/vitest.e2e.config.ts:
+      # fileParallelism:false replaces --runInBand, and --forceExit is not
+      # needed because app.close() disconnects Mongoose via OnModuleDestroy.
       - name: Run e2e tests
-        run: npm run test:e2e --workspace=apps/server -- --runInBand --forceExit --testTimeout 30000
+        run: npm run test:e2e --workspace=apps/server

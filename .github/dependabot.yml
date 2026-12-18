@@ -1,24 +1,133 @@
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
+    # All action updates arrive as a single minor/patch PR instead of one per
+    # action. Major action bumps stay as individual PRs.
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+  # The repo moved to an npm-workspaces layout (apps/server, apps/client share
+  # the single root package-lock.json) long ago, but the two npm entries here
+  # still pointed at the pre-Nx paths /server and /client. Dependabot logs a
+  # config error for a missing directory and files nothing, which is why this
+  # repo has had zero dependency PRs while its sibling samples have many.
+  # One entry at the workspace root is correct: Dependabot's npm support
+  # follows the "workspaces" field and updates all member manifests.
   - package-ecosystem: npm
-    directory: "/server"
+    directory: '/'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
     open-pull-requests-limit: 10
+    # Increase the version requirements
+    # only when required
     versioning-strategy: increase-if-necessary
     labels:
-      - "dependencies"
-      - "npm"
-  - package-ecosystem: npm
-    directory: "/client"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    versioning-strategy: increase-if-necessary
-    labels:
-      - "dependencies"
-      - "npm"
+      - 'dependencies'
+      - 'npm'
+
+    # Grouping rules below match minor/patch only, so every MAJOR bump still
+    # opens its own PR and gets reviewed on its own. Order matters: a dependency
+    # is claimed by the first group whose patterns match it, so the narrow,
+    # semantic groups are listed before the catch-all `types` group.
+    groups:
+      # The Nest platform itself. rxjs and reflect-metadata are pinned to
+      # Nest's peer ranges, and @nestjs/mongoose must move together with the
+      # mongoose driver it wraps, so they all ride in this PR.
+      nestjs:
+        applies-to: version-updates
+        patterns:
+          - '@nestjs/*'
+          - 'mongoose'
+          - 'rxjs'
+          - 'reflect-metadata'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+      # The GraphQL server/client stack. This group encodes the ceilings found
+      # during the Nest 12 upgrade: @nestjs/apollo 14 requires @apollo/server 5
+      # (not 6) and @as-integrations/express5 1.1 (not 2), and both require
+      # graphql 16 (not 17). Keeping them in one PR makes a peer-breaking bump
+      # visible as a single failed install rather than a silent mixed tree.
+      graphql-apollo:
+        applies-to: version-updates
+        patterns:
+          - '@apollo/*'
+          - '@as-integrations/*'
+          - 'graphql'
+          - 'apollo-angular'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+      # The Nx workspace toolchain moves in lockstep across nx and every
+      # @nx/* plugin; splitting them across PRs would create invalid combos.
+      nx:
+        applies-to: version-updates
+        patterns:
+          - 'nx'
+          - '@nx/*'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+      # Angular framework, Material/CDK and its runtime helper, released in
+      # lockstep for the client app.
+      angular:
+        applies-to: version-updates
+        patterns:
+          - '@angular/*'
+          - 'tslib'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+      # Test runner and HTTP assertion stack (shared by server and client).
+      testing:
+        applies-to: version-updates
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+          - 'supertest'
+          - '@types/supertest'
+          - 'jsdom'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+      # Compiler and lint/format/hook toolchain.
+      tooling:
+        applies-to: version-updates
+        patterns:
+          - 'typescript'
+          - 'oxlint'
+          - 'prettier'
+          - 'husky'
+          - 'rimraf'
+          - '@commitlint/*'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+      # Remaining @types packages (@types/node, @types/express, ...). The types
+      # already owned by a narrower group above are excluded here so intent is
+      # explicit rather than dependent on ordering alone. `patterns` has no "!"
+      # negation, hence exclude-patterns.
+      types:
+        applies-to: version-updates
+        patterns:
+          - '@types/*'
+        exclude-patterns:
+          - '@types/supertest'
+        update-types:
+          - 'minor'
+          - 'patch'

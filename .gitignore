@@ -16,6 +16,8 @@ lerna-debug.log*
 
 # Tests
 /coverage
+coverage/
+test-report.junit.xml
 /.nyc_output
 
 # IDEs and editors

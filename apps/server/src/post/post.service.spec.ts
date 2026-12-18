@@ -17,44 +17,44 @@ describe('PostService', () => {
     content: 'Test content with enough characters',
     createdAt: new Date(),
     updatedAt: new Date(),
-    save: jest.fn().mockResolvedValue(this),
+    save: vi.fn().mockResolvedValue(this),
   };
 
   const mockPostModel = {
-    find: jest.fn().mockReturnValue({
-      sort: jest.fn().mockReturnValue({
-        skip: jest.fn().mockReturnValue({
-          limit: jest.fn().mockReturnValue({
-            exec: jest.fn().mockResolvedValue([mockPost]),
+    find: vi.fn().mockReturnValue({
+      sort: vi.fn().mockReturnValue({
+        skip: vi.fn().mockReturnValue({
+          limit: vi.fn().mockReturnValue({
+            exec: vi.fn().mockResolvedValue([mockPost]),
           }),
         }),
       }),
     }),
-    countDocuments: jest.fn().mockReturnValue({
-      exec: jest.fn().mockResolvedValue(1),
+    countDocuments: vi.fn().mockReturnValue({
+      exec: vi.fn().mockResolvedValue(1),
     }),
-    findById: jest.fn().mockReturnValue({
-      exec: jest.fn().mockResolvedValue(mockPost),
+    findById: vi.fn().mockReturnValue({
+      exec: vi.fn().mockResolvedValue(mockPost),
     }),
-    findByIdAndUpdate: jest.fn().mockReturnValue({
-      exec: jest.fn().mockResolvedValue(mockPost),
+    findByIdAndUpdate: vi.fn().mockReturnValue({
+      exec: vi.fn().mockResolvedValue(mockPost),
     }),
-    findByIdAndDelete: jest.fn().mockReturnValue({
-      exec: jest.fn().mockResolvedValue(mockPost),
+    findByIdAndDelete: vi.fn().mockReturnValue({
+      exec: vi.fn().mockResolvedValue(mockPost),
     }),
-    deleteMany: jest.fn().mockReturnValue({
-      exec: jest.fn().mockResolvedValue({}),
+    deleteMany: vi.fn().mockReturnValue({
+      exec: vi.fn().mockResolvedValue({}),
     }),
   };
 
   const mockCommentModel = {
-    find: jest.fn().mockReturnValue({
-      sort: jest.fn().mockReturnValue({
-        exec: jest.fn().mockResolvedValue([]),
+    find: vi.fn().mockReturnValue({
+      sort: vi.fn().mockReturnValue({
+        exec: vi.fn().mockResolvedValue([]),
       }),
     }),
-    deleteMany: jest.fn().mockReturnValue({
-      exec: jest.fn().mockResolvedValue({}),
+    deleteMany: vi.fn().mockReturnValue({
+      exec: vi.fn().mockResolvedValue({}),
     }),
   };
 
@@ -69,9 +69,7 @@ describe('PostService', () => {
 
     service = module.get<PostService>(PostService);
     postModel = module.get<Model<PostDocument>>(getModelToken(Post.name));
-    commentModel = module.get<Model<CommentDocument>>(
-      getModelToken(Comment.name),
-    );
+    commentModel = module.get<Model<CommentDocument>>(getModelToken(Comment.name));
   });
 
   it('should be defined', () => {
@@ -91,12 +89,10 @@ describe('PostService', () => {
   });
 
   it('should throw NotFoundException for missing post', async () => {
-    jest.spyOn(mockPostModel, 'findById').mockReturnValueOnce({
-      exec: jest.fn().mockResolvedValue(null),
+    vi.spyOn(mockPostModel, 'findById').mockReturnValueOnce({
+      exec: vi.fn().mockResolvedValue(null),
     } as any);
-    await expect(
-      service.findById('nonexistent'),
-    ).rejects.toThrow(NotFoundException);
+    await expect(service.findById('nonexistent')).rejects.toThrow(NotFoundException);
   });
 
   it('should count all posts', async () => {

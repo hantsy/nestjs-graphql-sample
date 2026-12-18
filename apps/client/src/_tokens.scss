@@ -64,28 +64,54 @@
 
 // Skeleton shimmer
 @keyframes skeleton-shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .skeleton {
-  background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-shine) 50%,
+    var(--skeleton-base) 75%
+  );
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s ease-in-out infinite;
   border-radius: 4px;
 }
 
-.skeleton-line { height: 1rem; margin-bottom: 0.75rem; }
-.skeleton-line-sm { height: 0.75rem; width: 60%; margin-bottom: 0.75rem; }
-.skeleton-title { height: 1.5rem; width: 70%; margin-bottom: 1rem; }
-.skeleton-avatar { width: 40px; height: 40px; border-radius: 50%; }
+.skeleton-line {
+  height: 1rem;
+  margin-bottom: 0.75rem;
+}
+.skeleton-line-sm {
+  height: 0.75rem;
+  width: 60%;
+  margin-bottom: 0.75rem;
+}
+.skeleton-title {
+  height: 1.5rem;
+  width: 70%;
+  margin-bottom: 1rem;
+}
+.skeleton-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
 
 .accent-bar {
   position: relative;
   &::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0;
+    top: 0;
+    left: 0;
+    right: 0;
     height: 3px;
     background: var(--gradient-accent);
   }
@@ -96,7 +122,9 @@
   &::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    bottom: 0;
     width: 3px;
     background: var(--gradient-accent-vertical);
   }

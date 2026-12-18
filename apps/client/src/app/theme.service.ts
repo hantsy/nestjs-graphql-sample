@@ -14,19 +14,25 @@ export class ThemeService {
     effect(() => {
       const t = this._theme();
       document.documentElement.setAttribute('data-theme', t);
-      try { localStorage.setItem(STORAGE_KEY, t); } catch { /* noop */ }
+      try {
+        localStorage.setItem(STORAGE_KEY, t);
+      } catch {
+        /* noop */
+      }
     });
   }
 
   toggle(): void {
-    this._theme.update(t => (t === 'light' ? 'dark' : 'light'));
+    this._theme.update((t) => (t === 'light' ? 'dark' : 'light'));
   }
 
   private loadTheme(): Theme {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored === 'dark' || stored === 'light') return stored;
-    } catch { /* localStorage unavailable (SSR / test env) */ }
+    } catch {
+      /* localStorage unavailable (SSR / test env) */
+    }
     if (globalThis.matchMedia?.('(prefers-color-scheme: dark)')?.matches) return 'dark';
     return 'light';
   }

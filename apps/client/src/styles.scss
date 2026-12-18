@@ -6,7 +6,8 @@
 @include apply-theme();
 
 // ── Base ──────────────────────────────────────────────────
-html, body {
+html,
+body {
   height: 100%;
   margin: 0;
   font-family: Roboto, 'Helvetica Neue', sans-serif;
@@ -50,7 +51,9 @@ mat-toolbar {
 .theme-toggle {
   margin-left: 12px;
   opacity: 0.85;
-  transition: opacity 0.2s, transform 0.3s ease;
+  transition:
+    opacity 0.2s,
+    transform 0.3s ease;
 
   &:hover {
     opacity: 1;
@@ -306,7 +309,9 @@ mat-card-actions mat-icon {
   }
 
   .post-card:hover {
-    box-shadow: 0 4px 12px rgba(129, 140, 248, 0.25), 0 2px 4px rgba(0, 0, 0, 0.4);
+    box-shadow:
+      0 4px 12px rgba(129, 140, 248, 0.25),
+      0 2px 4px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -365,8 +370,12 @@ mat-card-actions mat-icon {
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 // Skeleton loading cards

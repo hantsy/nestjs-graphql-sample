@@ -7,23 +7,19 @@ export const routes: Routes = [
   },
   {
     path: 'posts',
-    loadComponent: () =>
-      import('./posts/post-list').then((m) => m.PostListComponent),
+    loadComponent: () => import('./posts/post-list').then((m) => m.PostListComponent),
   },
   {
     path: 'posts/new',
-    loadComponent: () =>
-      import('./posts/post-create').then((m) => m.PostCreateComponent),
+    loadComponent: () => import('./posts/post-create').then((m) => m.PostCreateComponent),
   },
   {
     path: 'posts/:id',
-    loadComponent: () =>
-      import('./posts/post-detail').then((m) => m.PostDetailComponent),
+    loadComponent: () => import('./posts/post-detail').then((m) => m.PostDetailComponent),
   },
   {
     path: 'posts/:id/edit',
-    loadComponent: () =>
-      import('./posts/post-edit').then((m) => m.PostEditComponent),
+    loadComponent: () => import('./posts/post-edit').then((m) => m.PostEditComponent),
   },
   {
     path: '**',

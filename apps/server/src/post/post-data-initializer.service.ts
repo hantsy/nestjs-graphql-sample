@@ -60,9 +60,7 @@ export class PostDataInitializerService implements OnModuleInit {
 
       const count = await this.postModel.countDocuments();
       const commentCount = await this.commentModel.countDocuments();
-      this.logger.log(
-        `Seeded ${count} posts and ${commentCount} comments.`,
-      );
+      this.logger.log(`Seeded ${count} posts and ${commentCount} comments.`);
     }
   }
 }
