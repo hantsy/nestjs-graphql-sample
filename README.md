@@ -1,13 +1,13 @@
 # NestJS GraphQL Blog Sample
 
-A modern blog application built with **NestJS 11**, **GraphQL** (code-first), and **MongoDB** on the backend, and **Angular 22** with **Apollo Angular**, **Angular Material**, and **signals** on the frontend — all managed as an **Nx monorepo** with npm workspaces.
+A modern blog application built with **NestJS 12**, **GraphQL** (code-first), and **MongoDB** on the backend, and **Angular 22** with **Apollo Angular**, **Angular Material**, and **signals** on the frontend — all managed as an **Nx monorepo** with npm workspaces.
 
 ## Project Structure
 
 ```
 nestjs-graphql-sample/
 ├── apps/
-│   ├── server/              # NestJS 11 GraphQL API
+│   ├── server/              # NestJS 12 GraphQL API
 │   │   ├── src/
 │   │   │   ├── post/        # Posts + Comments module
 │   │   │   ├── common/      # Scalars, filters
@@ -43,7 +43,7 @@ npm install
 docker compose up -d
 
 # Start the GraphQL server (http://localhost:3000/graphql)
-npx nx serve nestjs-graphql-server
+npx nx serve server
 
 # Start the Angular client (http://localhost:4200) — new terminal
 npx nx serve client
@@ -51,33 +51,33 @@ npx nx serve client
 
 ### Useful Nx Commands
 
-| Command | Purpose |
-|---|---|
-| `nx build client` | Production build (Angular) |
-| `nx build nestjs-graphql-server` | Production build (NestJS) |
-| `nx test client` | Run Vitest tests |
-| `nx test nestjs-graphql-server` | Run Jest tests |
-| `nx run-many -t build` | Build all projects in parallel |
-| `nx affected -t test --base=origin/master` | Test only changed projects |
-| `nx graph` | Visualize dependency graph |
+| Command                                    | Purpose                        |
+| ------------------------------------------ | ------------------------------ |
+| `nx build client`                          | Production build (Angular)     |
+| `nx build server`                          | Production build (NestJS)      |
+| `nx test client`                           | Run Vitest tests               |
+| `nx test server`                           | Run Vitest tests               |
+| `nx run-many -t build`                     | Build all projects in parallel |
+| `nx affected -t test --base=origin/master` | Test only changed projects     |
+| `nx graph`                                 | Visualize dependency graph     |
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Monorepo | Nx with npm workspaces |
-| Backend framework | NestJS 11 |
-| API protocol | GraphQL (code-first) |
-| Database | MongoDB via `@nestjs/mongoose` |
-| GraphQL server | Apollo Server 5 |
-| Frontend framework | Angular 22 |
-| UI library | Angular Material (custom "Indigo Studio" theme) |
-| GraphQL client | Apollo Angular |
-| State management | Angular Signals |
-| Styling | Sass with CSS custom properties, dark/light mode |
-| Testing (server) | Jest |
-| Testing (client) | Vitest |
-| Documentation | MkDocs Material |
+| Layer              | Technology                                       |
+| ------------------ | ------------------------------------------------ |
+| Monorepo           | Nx with npm workspaces                           |
+| Backend framework  | NestJS 12                                        |
+| API protocol       | GraphQL (code-first)                             |
+| Database           | MongoDB via `@nestjs/mongoose`                   |
+| GraphQL server     | Apollo Server 5                                  |
+| Frontend framework | Angular 22                                       |
+| UI library         | Angular Material (custom "Indigo Studio" theme)  |
+| GraphQL client     | Apollo Angular                                   |
+| State management   | Angular Signals                                  |
+| Styling            | Sass with CSS custom properties, dark/light mode |
+| Testing (server)   | Vitest                                           |
+| Testing (client)   | Vitest                                           |
+| Documentation      | MkDocs Material                                  |
 
 ## Design
 
@@ -94,20 +94,20 @@ See `docs/superpowers/specs/2026-08-05-client-ui-redesign.md` for the full desig
 
 ### Queries
 
-| Query | Arguments | Returns |
-|-------|-----------|---------|
-| `posts` | `keyword`, `skip`, `take` | `[Post!]!` |
-| `post` | `id: ID!` | `Post` |
-| `postCount` | `keyword` | `Int!` |
+| Query       | Arguments                 | Returns    |
+| ----------- | ------------------------- | ---------- |
+| `posts`     | `keyword`, `skip`, `take` | `[Post!]!` |
+| `post`      | `id: ID!`                 | `Post`     |
+| `postCount` | `keyword`                 | `Int!`     |
 
 ### Mutations
 
-| Mutation | Input | Returns |
-|----------|-------|---------|
-| `createPost` | `CreatePostInput!` | `Post!` |
-| `updatePost` | `id: String!, UpdatePostInput!` | `Post!` |
-| `deletePost` | `id: String!` | `Boolean!` |
-| `addComment` | `CreateCommentInput!` | `Comment!` |
+| Mutation     | Input                           | Returns    |
+| ------------ | ------------------------------- | ---------- |
+| `createPost` | `CreatePostInput!`              | `Post!`    |
+| `updatePost` | `id: String!, UpdatePostInput!` | `Post!`    |
+| `deletePost` | `id: String!`                   | `Boolean!` |
+| `addComment` | `CreateCommentInput!`           | `Comment!` |
 
 ## License
 

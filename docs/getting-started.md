@@ -32,16 +32,16 @@ docker compose up -d
 
 Configure environment (optional — defaults work out of the box):
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `PORT` | `3000` | Server port |
-| `MONGODB_URI` | `mongodb://localhost/blog` | MongoDB connection string |
-| `SEED_DATABASE` | (unset) | Set to `true` to seed sample data |
+| Variable        | Default                    | Description                       |
+| --------------- | -------------------------- | --------------------------------- |
+| `PORT`          | `3000`                     | Server port                       |
+| `MONGODB_URI`   | `mongodb://localhost/blog` | MongoDB connection string         |
+| `SEED_DATABASE` | (unset)                    | Set to `true` to seed sample data |
 
 Start the development server:
 
 ```bash
-npx nx serve nestjs-graphql-server
+npx nx serve server
 ```
 
 Visit `http://localhost:3000/graphql` to open Apollo Sandbox.
@@ -61,22 +61,22 @@ Visit `http://localhost:4200` to view the Angular application.
 Stop the server, then restart with:
 
 ```bash
-SEED_DATABASE=true npx nx serve nestjs-graphql-server
+SEED_DATABASE=true npx nx serve server
 ```
 
 This creates 3 sample posts with comments.
 
 ## Nx Commands
 
-| Command | Description |
-|---------|-------------|
-| `nx build client` | Production build (Angular) |
-| `nx build nestjs-graphql-server` | Production build (NestJS) |
-| `nx test client` | Run Vitest unit tests |
-| `nx test nestjs-graphql-server` | Run Jest unit tests |
-| `nx run-many -t build` | Build both projects in parallel |
-| `nx affected -t test` | Test only projects changed since master |
-| `nx graph` | Show project dependency graph |
+| Command                | Description                             |
+| ---------------------- | --------------------------------------- |
+| `nx build client`      | Production build (Angular)              |
+| `nx build server`      | Production build (NestJS)               |
+| `nx test client`       | Run Vitest unit tests                   |
+| `nx test server`       | Run Vitest unit tests                   |
+| `nx run-many -t build` | Build both projects in parallel         |
+| `nx affected -t test`  | Test only projects changed since master |
+| `nx graph`             | Show project dependency graph           |
 
 ## Running with Docker
 
