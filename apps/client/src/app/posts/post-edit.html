@@ -9,9 +9,7 @@
 } @else if (post()) {
   <mat-card>
     <mat-card-header>
-      <mat-card-title>
-        <mat-icon>edit</mat-icon> Edit Post
-      </mat-card-title>
+      <mat-card-title> <mat-icon>edit</mat-icon> Edit Post </mat-card-title>
     </mat-card-header>
     <mat-card-content>
       @if (error()) {
@@ -31,8 +29,6 @@
   <div class="empty-state">
     <mat-icon class="empty-icon">error_outline</mat-icon>
     <p>This post doesn't exist or was removed.</p>
-    <a mat-stroked-button routerLink="/posts">
-      <mat-icon>arrow_back</mat-icon> Back to Posts
-    </a>
+    <a mat-stroked-button routerLink="/posts"> <mat-icon>arrow_back</mat-icon> Back to Posts </a>
   </div>
 }

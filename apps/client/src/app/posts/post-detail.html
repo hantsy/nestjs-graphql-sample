@@ -13,10 +13,10 @@
       <mat-card-subtitle>
         <div class="post-meta">
           <mat-icon class="meta-icon">calendar_today</mat-icon>
-          <span>Created {{ post()!.createdAt | date:'medium' }}</span>
+          <span>Created {{ post()!.createdAt | date: 'medium' }}</span>
           @if (post()!.updatedAt !== post()!.createdAt) {
             <mat-icon class="meta-icon">update</mat-icon>
-            <span>Updated {{ post()!.updatedAt | date:'medium' }}</span>
+            <span>Updated {{ post()!.updatedAt | date: 'medium' }}</span>
           }
         </div>
       </mat-card-subtitle>
@@ -31,30 +31,30 @@
       <a mat-stroked-button [routerLink]="['/posts', post()!.id, 'edit']">
         <mat-icon>edit</mat-icon> Edit
       </a>
-      <a mat-stroked-button routerLink="/posts">
-        <mat-icon>arrow_back</mat-icon> Back to Posts
-      </a>
+      <a mat-stroked-button routerLink="/posts"> <mat-icon>arrow_back</mat-icon> Back to Posts </a>
     </mat-card-actions>
   </mat-card>
 
   <mat-card class="comments-card">
     <mat-card-header>
-      <mat-card-title>
-        <mat-icon>forum</mat-icon> Comments
-      </mat-card-title>
+      <mat-card-title> <mat-icon>forum</mat-icon> Comments </mat-card-title>
     </mat-card-header>
     <mat-card-content>
       @if (post()!.comments && post()!.comments!.length > 0) {
         <mat-list>
           @for (comment of post()!.comments; track comment.id) {
             <mat-list-item>
-              <div matListItemAvatar class="avatar" [style.background-color]="avatarColor(comment.id)">
+              <div
+                matListItemAvatar
+                class="avatar"
+                [style.background-color]="avatarColor(comment.id)"
+              >
                 {{ avatarLetter(comment.content) }}
               </div>
               <span matListItemTitle>{{ comment.content }}</span>
               <span matListItemLine class="comment-meta">
                 <mat-icon class="meta-icon">calendar_today</mat-icon>
-                {{ comment.createdAt | date:'medium' }}
+                {{ comment.createdAt | date: 'medium' }}
               </span>
             </mat-list-item>
             <mat-divider />

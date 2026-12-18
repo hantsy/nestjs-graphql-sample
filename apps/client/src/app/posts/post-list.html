@@ -1,14 +1,17 @@
 <mat-card>
   <mat-card-header>
-    <mat-card-title>
-      <mat-icon>article</mat-icon> Posts
-    </mat-card-title>
+    <mat-card-title> <mat-icon>article</mat-icon> Posts </mat-card-title>
   </mat-card-header>
   <mat-card-content>
     <div class="list-toolbar">
       <mat-form-field appearance="outline" class="search-field">
         <mat-label>Search posts</mat-label>
-        <input matInput [(ngModel)]="keyword" (input)="onSearch()" placeholder="Search by title..." />
+        <input
+          matInput
+          [(ngModel)]="keyword"
+          (input)="onSearch()"
+          placeholder="Search by title..."
+        />
         <mat-icon matPrefix>search</mat-icon>
       </mat-form-field>
       <a mat-flat-button color="accent" routerLink="/posts/new">
@@ -17,9 +20,24 @@
     </div>
 
     @if (loading()) {
-      <div class="skeleton-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line-sm"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
-      <div class="skeleton-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line-sm"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
-      <div class="skeleton-card"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line-sm"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-line-sm"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line"></div>
+      </div>
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-line-sm"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line"></div>
+      </div>
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-line-sm"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line"></div>
+      </div>
     } @else if (posts().length === 0) {
       <div class="empty-state">
         <mat-icon class="empty-icon">post_add</mat-icon>
@@ -38,12 +56,14 @@
             <mat-card-subtitle>
               <div class="post-meta">
                 <mat-icon class="meta-icon">calendar_today</mat-icon>
-                <span>{{ post.createdAt | date:'medium' }}</span>
+                <span>{{ post.createdAt | date: 'medium' }}</span>
               </div>
             </mat-card-subtitle>
           </mat-card-header>
           <mat-card-content>
-            <p class="post-preview">{{ post.content | slice:0:200 }}{{ post.content.length > 200 ? '...' : '' }}</p>
+            <p class="post-preview">
+              {{ post.content | slice: 0 : 200 }}{{ post.content.length > 200 ? '...' : '' }}
+            </p>
           </mat-card-content>
           <mat-card-actions class="post-actions">
             <button mat-stroked-button color="warn" (click)="deletePost(post.id)">

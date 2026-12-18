@@ -8,7 +8,14 @@ import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-post-form',
-  imports: [FormsModule, RouterLink, MatInputModule, MatButtonModule, MatFormFieldModule, MatIconModule],
+  imports: [
+    FormsModule,
+    RouterLink,
+    MatInputModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIconModule,
+  ],
   templateUrl: './post-form.html',
 })
 export class PostFormComponent implements OnInit {

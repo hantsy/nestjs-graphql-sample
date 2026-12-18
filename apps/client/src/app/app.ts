@@ -15,8 +15,10 @@ export class App {
   title = 'NestJS GraphQL Blog';
   private readonly themeService = inject(ThemeService);
   readonly isDark = this.themeService.isDark;
-  readonly themeIcon = computed(() => this.isDark() ? 'light_mode' : 'dark_mode');
-  readonly themeLabel = computed(() => this.isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  readonly themeIcon = computed(() => (this.isDark() ? 'light_mode' : 'dark_mode'));
+  readonly themeLabel = computed(() =>
+    this.isDark() ? 'Switch to light mode' : 'Switch to dark mode',
+  );
 
   toggleTheme(): void {
     this.themeService.toggle();

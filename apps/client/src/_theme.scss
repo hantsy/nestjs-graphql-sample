@@ -3,56 +3,60 @@
 @use '@angular/material' as mat;
 
 // ── Indigo Primary ────────────────────────────────────────
-$primary: mat.m2-define-palette((
-  50: #eef2ff,
-  100: #e0e7ff,
-  200: #c7d2fe,
-  300: #a5b4fc,
-  400: #818cf8,
-  500: #6366f1,
-  600: #4f46e5,
-  700: #4338ca,
-  800: #3730a3,
-  900: #312e81,
-  contrast: (
-    50: #312e81,
-    100: #312e81,
-    200: #312e81,
-    300: #312e81,
-    400: #ffffff,
-    500: #ffffff,
-    600: #ffffff,
-    700: #ffffff,
-    800: #ffffff,
-    900: #ffffff,
-  ),
-));
+$primary: mat.m2-define-palette(
+  (
+    50: #eef2ff,
+    100: #e0e7ff,
+    200: #c7d2fe,
+    300: #a5b4fc,
+    400: #818cf8,
+    500: #6366f1,
+    600: #4f46e5,
+    700: #4338ca,
+    800: #3730a3,
+    900: #312e81,
+    contrast: (
+      50: #312e81,
+      100: #312e81,
+      200: #312e81,
+      300: #312e81,
+      400: #ffffff,
+      500: #ffffff,
+      600: #ffffff,
+      700: #ffffff,
+      800: #ffffff,
+      900: #ffffff,
+    ),
+  )
+);
 
 // ── Violet Accent ─────────────────────────────────────────
-$accent: mat.m2-define-palette((
-  50: #f5f3ff,
-  100: #ede9fe,
-  200: #ddd6fe,
-  300: #c4b5fd,
-  400: #a78bfa,
-  500: #8b5cf6,
-  600: #7c3aed,
-  700: #6d28d9,
-  800: #5b21b6,
-  900: #4c1d95,
-  contrast: (
-    50: #4c1d95,
-    100: #4c1d95,
-    200: #4c1d95,
-    300: #4c1d95,
-    400: #ffffff,
-    500: #ffffff,
-    600: #ffffff,
-    700: #ffffff,
-    800: #ffffff,
-    900: #ffffff,
-  ),
-));
+$accent: mat.m2-define-palette(
+  (
+    50: #f5f3ff,
+    100: #ede9fe,
+    200: #ddd6fe,
+    300: #c4b5fd,
+    400: #a78bfa,
+    500: #8b5cf6,
+    600: #7c3aed,
+    700: #6d28d9,
+    800: #5b21b6,
+    900: #4c1d95,
+    contrast: (
+      50: #4c1d95,
+      100: #4c1d95,
+      200: #4c1d95,
+      300: #4c1d95,
+      400: #ffffff,
+      500: #ffffff,
+      600: #ffffff,
+      700: #ffffff,
+      800: #ffffff,
+      900: #ffffff,
+    ),
+  )
+);
 
 $warn: mat.m2-define-palette(mat.$m2-red-palette);
 
@@ -68,18 +72,30 @@ $typography: mat.m2-define-typography-config(
 );
 
 // ── Light Theme ───────────────────────────────────────────
-$light-theme: mat.m2-define-light-theme((
-  color: (primary: $primary, accent: $accent, warn: $warn),
-  typography: $typography,
-  density: 0,
-));
+$light-theme: mat.m2-define-light-theme(
+  (
+    color: (
+      primary: $primary,
+      accent: $accent,
+      warn: $warn,
+    ),
+    typography: $typography,
+    density: 0,
+  )
+);
 
 // ── Dark Theme ────────────────────────────────────────────
-$dark-theme: mat.m2-define-dark-theme((
-  color: (primary: $primary, accent: $accent, warn: $warn),
-  typography: $typography,
-  density: 0,
-));
+$dark-theme: mat.m2-define-dark-theme(
+  (
+    color: (
+      primary: $primary,
+      accent: $accent,
+      warn: $warn,
+    ),
+    typography: $typography,
+    density: 0,
+  )
+);
 
 // Apply light theme by default, dark when [data-theme="dark"] on <html>
 @mixin apply-theme() {
