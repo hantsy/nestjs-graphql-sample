@@ -11,11 +11,11 @@ A modern blog application demonstrating how to build a GraphQL API with NestJS a
 
 ### Backend (apps/server/)
 
-- **NestJS 11** — Progressive Node.js framework
+- **NestJS 12** — Progressive Node.js framework
 - **GraphQL** — Code-first approach with `@nestjs/graphql`
 - **MongoDB** — Via `@nestjs/mongoose` (built-in NestJS integration)
 - **Apollo Server 5** — GraphQL server engine
-- **Testing** — Jest unit tests + supertest E2E tests
+- **Testing** — Vitest unit tests + supertest E2E tests
 
 ### Frontend (apps/client/)
 
@@ -41,7 +41,7 @@ npm install
 docker compose up -d
 
 # Start the server (http://localhost:3000/graphql)
-npx nx serve nestjs-graphql-server
+npx nx serve server
 
 # Start the client (http://localhost:4200)
 npx nx serve client
