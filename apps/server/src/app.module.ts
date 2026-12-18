@@ -11,8 +11,13 @@ import mongodbConfig from './config/mongodb.config';
 @Module({
   imports: [
     ConfigModule.forRoot({
+      // @nestjs/config 12 runs validationSchema through the Standard Schema
+      // interface (schema['~standard'].validate). For Joi-vendor schemas it
+      // injects allowUnknown:true and abortEarly:false itself as defaults
+      // (see dist/utils/validate-with-schema.util.js), so the
+      // validationOptions that used to carry them here are no longer needed
+      // -- and no longer typecheck against the standard-schema options.
       validationSchema,
-      validationOptions: { allowUnknown: true, abortEarly: false },
       load: [mongodbConfig],
     }),
     MongooseModule.forRootAsync({
