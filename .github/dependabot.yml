@@ -131,3 +131,39 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
+
+    # ---- Majors blocked by peer ranges ------------------------------------
+    # These are not "upgrade later when convenient" -- each one is a hard peer
+    # conflict that breaks `npm install` or the Nest DI graph today, so the PRs
+    # can never pass CI. Blocking them stops Dependabot re-filing the same
+    # unmergeable PR every week.
+    #
+    # Each rule only suppresses MAJORS; minor/patch keep flowing. REMOVE a rule
+    # the moment its blocker is lifted -- a stale ignore silently hides a
+    # genuinely available upgrade.
+    ignore:
+      # @nestjs/swagger@12 and @nestjs/graphql@14.2.2 both peer
+      # typescript "^5.5.0 || ^6.0.0", so TS 7 is rejected by the peer graph.
+      # Re-check when either ships a range including ^7.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+
+      # @nestjs/apollo@14.2.2 peers "@apollo/server ^5.0.0".
+      # Re-check when @nestjs/apollo widens to ^6.
+      - dependency-name: '@apollo/server'
+        update-types: ['version-update:semver-major']
+
+      # Blocked by the Apollo layer rather than by Nest: @apollo/server@5 peers
+      # graphql "^16.11.0", while @nestjs/{graphql,apollo}@14 peer
+      # "^16.11.0 || ^17.0.0". Re-check when an @apollo/server supporting
+      # graphql 17 is also accepted by @nestjs/apollo.
+      - dependency-name: 'graphql'
+        update-types: ['version-update:semver-major']
+
+      # @nestjs/apollo@14.2.2 peers "@as-integrations/express5 ^1.1.2".
+      - dependency-name: '@as-integrations/express5'
+        update-types: ['version-update:semver-major']
+
+    # Deliberately NOT ignored: jsdom (client-only, no peer conflict), and the
+    # @nestjs/@nx/@angular majors -- those are real upgrades that deserve a
+    # reviewable PR even when they need work.
