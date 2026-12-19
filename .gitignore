@@ -45,3 +45,7 @@ tsconfig.build.tsbuildinfo
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Claude Code settings are personal per-machine state; never committed.
+.claude/settings.json
+.claude/settings.local.json
