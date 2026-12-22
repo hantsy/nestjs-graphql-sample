@@ -1,0 +1,869 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://hantsy.github.io/nestjs-graphql-sample/superpowers/specs/2026-08-05-client-ui-redesign/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Spec: Client UI Redesign — "Codex" - Building GraphQL APIs with NestJS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#spec-client-ui-redesign-codex" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Building GraphQL APIs with NestJS" class="md-header__button md-logo" aria-label="Building GraphQL APIs with NestJS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Building GraphQL APIs with NestJS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Spec: Client UI Redesign — "Codex"
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/hantsy/nestjs-graphql-sample" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Building GraphQL APIs with NestJS" class="md-nav__button md-logo" aria-label="Building GraphQL APIs with NestJS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Building GraphQL APIs with NestJS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/hantsy/nestjs-graphql-sample" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/2026-07-28-reimplementing-nestjs-graphql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Tokens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Tokens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#color-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Color System
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typography-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typography Scale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spacing-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spacing &amp; Shape
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iconography" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iconography
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Component Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Component Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-app-shell-apphtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. App Shell (app.html)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-home-page-homehtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Home Page (home.html)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-post-list-postspost-listhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Post List (posts/post-list.html)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-post-detail-postspost-detailhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Post Detail (posts/post-detail.html)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-post-create-edit-shared-post-formhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Post Create / Edit (shared post-form.html)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-shared-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Shared States
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Plan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implementation Plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approach-custom-material-theme-via-sass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approach: Custom Material Theme via Sass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-to-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files to Create
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-to-modify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files to Modify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="spec-client-ui-redesign-codex">Spec: Client UI Redesign — "Codex"</h1>
+<p><strong>Date:</strong> 2026-08-05
+<strong>Status:</strong> Approved</p>
+<h2 id="context">Context</h2>
+<p>The Angular client currently uses the stock Material Design prebuilt indigo-pink theme with no customization. The visual identity is 100% default. All colors are hardcoded in CSS. Typography uses scattered <code>!important</code> overrides. Borders are mixed sharp/round. Empty states lack CTAs. Loading states are primitive text+spinner.</p>
+<p>This spec describes a complete visual redesign to give the blog a polished, editorial developer-publication identity.</p>
+<h2 id="design-tokens">Design Tokens</h2>
+<h3 id="color-system">Color System</h3>
+<pre><code>--color-primary:        #1e293b    (slate-800)
+--color-primary-light:  #334155    (slate-700, hover/active)
+--color-accent:         #f59e0b    (amber-500)
+--color-accent-dark:    #d97706    (amber-600, hover)
+--color-surface:        #ffffff
+--color-background:     #f8fafc    (slate-50)
+--color-warn:           #ef4444    (red-500)
+--color-warn-light:     #fef2f2    (red-50, error bg)
+--color-text-primary:   #1e293b
+--color-text-secondary: #64748b    (slate-500)
+--color-text-muted:     #94a3b8    (slate-400)
+--color-border:         #e2e8f0    (slate-200)
+--color-success:        #10b981    (emerald-500)
+</code></pre>
+<h3 id="typography-scale">Typography Scale</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Size</th>
+<th>Weight</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td>1.75rem</td>
+<td>700</td>
+<td>Hero title only</td>
+</tr>
+<tr>
+<td>Heading</td>
+<td>1.25rem</td>
+<td>600</td>
+<td>Card titles, section headers</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>1rem</td>
+<td>400</td>
+<td>Content text, 1.7 line-height</td>
+</tr>
+<tr>
+<td>Body-sm</td>
+<td>0.875rem</td>
+<td>400</td>
+<td>Metadata, captions, form hints</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>0.9375rem</td>
+<td>500</td>
+<td>All button labels</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>0.8125rem</td>
+<td>400</td>
+<td>Monospace inline code (future)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spacing-shape">Spacing &amp; Shape</h3>
+<ul>
+<li>Card border-radius: <strong>8px</strong> everywhere, consistent</li>
+<li>Button border-radius: <strong>6px</strong></li>
+<li>Card padding: 24px</li>
+<li>Section gap: 20px</li>
+<li>Container max-width: 960px</li>
+<li>Page padding: 24px/16px (desktop/mobile)</li>
+</ul>
+<h3 id="iconography">Iconography</h3>
+<p>Keep Material Icons. Size scale:
+- Hero/decorative: 40px
+- Card title companion: 24px
+- Button icon: 18px
+- Metadata inline: 14px
+- Empty state: 56px</p>
+<h2 id="component-design">Component Design</h2>
+<h3 id="1-app-shell-apphtml">1. App Shell (app.html)</h3>
+<p><strong>Current:</strong> Indigo mat-toolbar with hardcoded shadow, default font sizes.</p>
+<p><strong>Target:</strong>
+- Slate-800 toolbar background (primary)
+- No hardcoded box-shadow — use Material elevation class or remove
+- Brand: "NestJS GraphQL Blog" — 1.3rem, weight 700, letter-spacing -0.5px
+- Nav links: "Posts" and "New Post" as mat-button, 0.9rem, weight 500
+- Accent indicator bar (2px amber) under active nav item via routerLinkActive
+- Container background: slate-50 (#f8fafc)</p>
+<h3 id="2-home-page-homehtml">2. Home Page (home.html)</h3>
+<p><strong>Current:</strong> White card on gray, two paragraphs, two rectangular buttons.</p>
+<p><strong>Target:</strong>
+- Hero card with 3px top border gradient (amber-500 → slate-700)
+- Card background: white, 8px radius, subtle shadow
+- Icon: <code>auto_stories</code> at 40px, amber-500 color (not hardcoded indigo)
+- Title: 1.75rem, weight 700, slate-800
+- Subtitle: 0.875rem, slate-500, italic
+- Description: 1rem, line-height 1.7, max-width 65ch
+- Two CTA buttons below description:
+  - "Browse Posts" — mat-flat-button, primary (slate)
+  - "Create a Post" — mat-flat-button, accent (amber), right-aligned
+- Button group: flex row, gap 12px, justify-content: flex-end</p>
+<h3 id="3-post-list-postspost-listhtml">3. Post List (posts/post-list.html)</h3>
+<p><strong>Current:</strong> White card wrapping list, search field, card-per-post with 3 action buttons each.</p>
+<p><strong>Target:</strong>
+- Toolbar within card: search field + "New Post" button, flex row, space-between
+- Each post card: white card, 8px radius, 3px left border accent bar (amber-500), 16px padding
+- Post title: 1.25rem, weight 600, clickable link (slate-800 → 700 on hover)
+- Metadata row below title: material icons + date, 0.875rem, slate-500
+- Content preview: 1rem, line-height 1.6, max-height 4.5em, overflow hidden with gradient fade
+- Action buttons: icon-only with tooltip or icon+text compact
+  - "Read" — stroked-button, primary
+  - "Edit" — stroked-button, slate-500
+  - "Delete" — stroked-button, warn (red) — <strong>leftmost</strong>, separated with ml-auto
+- Paginator at bottom, clean</p>
+<p><strong>Button position rule:</strong>
+- Secondary actions left (Edit, Back)
+- Primary/constructive actions right (Read, Save, Create, Post)
+- Destructive actions leftmost or far right — consistent across all views</p>
+<h3 id="4-post-detail-postspost-detailhtml">4. Post Detail (posts/post-detail.html)</h3>
+<p><strong>Current:</strong> Two white cards, comment avatars with hash colors, text-based timestamps.</p>
+<p><strong>Target:</strong>
+- Post card: same as list but full content visible, 8px radius
+- Metadata row: calendar icon + formatted date, update icon + updated date
+- Content: 1rem, line-height 1.7, white-space pre-wrap, slate-700
+- Action buttons below content:
+  - "Delete" — stroked, warn, left
+  - "Edit" — stroked, accent, middle
+  - "Back to Posts" — stroked, slate-500, rightmost
+- Comments card: 8px radius, white
+- Comment list: mat-list with consistent spacing
+- Comment avatars: 40px circles, same hash-color system but refined palette
+- Comment form: textarea + "Post Comment" button (flat, primary, right-aligned)
+- Timestamps: relative format ("2 hours ago", "Jan 15") on mobile</p>
+<h3 id="5-post-create-edit-shared-post-formhtml">5. Post Create / Edit (shared post-form.html)</h3>
+<p><strong>Current:</strong> White card, two outline fields, buttons left-aligned.</p>
+<p><strong>Target:</strong>
+- Card: white, 8px radius
+- Icon + title in card header
+- Fields: outline appearance, full-width, consistent label styling
+- Character count visible on content field (min 10 chars)
+- Button row:
+  - "Cancel" — stroked, slate-500, left
+  - "Create Post" / "Update Post" — flat, primary (slate), right
+- Submitting state: button shows amber spinner + "Saving..."
+- Error banner: red-50 background, red-700 text, 8px radius, 16px padding</p>
+<h3 id="6-shared-states">6. Shared States</h3>
+<p><strong>Loading (replaces current spinner+text):</strong>
+- Skeleton cards with mat-skeleton-loader or CSS shimmer animation
+- ~3 skeleton placeholders on post list
+- 1 skeleton card on post detail
+- No text — just shapes that match the layout</p>
+<p><strong>Empty States (add CTAs where missing):</strong>
+- Post list empty: icon (48px, 40% opacity), "No posts yet", "Create your first post" CTA button
+- Comments empty: icon, "No comments yet. Be the first to share your thoughts!" with quick-scroll-to-form button
+- Post not found: icon, "This post doesn't exist or was removed", "Back to Posts" button</p>
+<p><strong>Error States:</strong>
+- Error banner: red-50 bg, red-700 text, icon + message, full-width, 8px radius
+- Network error: specific message + retry button</p>
+<h2 id="implementation-plan">Implementation Plan</h2>
+<h3 id="approach-custom-material-theme-via-sass">Approach: Custom Material Theme via Sass</h3>
+<p>Replace <code>@import '@angular/material/prebuilt-themes/indigo-pink.css'</code> with a custom <code>mat.define-light-theme()</code> using our design tokens. This propagates the new colors through every Material component automatically.</p>
+<h3 id="files-to-create">Files to Create</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apps/client/src/_theme.scss</code></td>
+<td>Custom Material theme (colors, typography, shape)</td>
+</tr>
+<tr>
+<td><code>apps/client/src/_tokens.scss</code></td>
+<td>CSS custom properties for non-Material elements</td>
+</tr>
+</tbody>
+</table>
+<h3 id="files-to-modify">Files to Modify</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apps/client/src/styles.css</code></td>
+<td>Replace prebuilt import → custom theme, add design tokens, skeleton animations, responsive breakpoints</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/app.html</code></td>
+<td>Toolbar color from primary, add active nav indicator</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/app.css</code></td>
+<td>Clean up, add shell styles</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/home/home.html</code></td>
+<td>Hero redesign with gradient accent bar, new button layout</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/posts/post-list.html</code></td>
+<td>Accent bar on cards, refined metadata, loading skeletons, empty CTA</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/posts/post-list.ts</code></td>
+<td>Remove dead MatTableModule import</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/posts/post-detail.html</code></td>
+<td>Refined layout, relative timestamps, comment avatar sizing</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/posts/post-detail.ts</code></td>
+<td>Refined avatar color palette, relative time pipe</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/posts/post-form.html</code></td>
+<td>Consistent button placement, character count, error styling</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/posts/post-create.html</code></td>
+<td>Cleanup</td>
+</tr>
+<tr>
+<td><code>apps/client/src/app/posts/post-edit.html</code></td>
+<td>Cleanup</td>
+</tr>
+<tr>
+<td><code>apps/client/angular.json</code></td>
+<td>Switch build to process Sass (add <code>stylePreprocessorOptions</code> if needed)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="verification">Verification</h2>
+<ol>
+<li><code>nx build client</code> — production build passes with Sass compilation</li>
+<li><code>nx test client</code> — 3/3 tests still pass</li>
+<li>Visual smoke test at every route: <code>/</code>, <code>/posts</code>, <code>/posts/new</code>, <code>/posts/:id</code>, <code>/posts/:id/edit</code></li>
+<li>Verify all states: loading, empty, error, populated for each view</li>
+<li>Responsive: test at 375px, 768px, 1024px+ widths</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
